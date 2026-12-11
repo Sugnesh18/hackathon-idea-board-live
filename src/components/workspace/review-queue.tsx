@@ -7,6 +7,7 @@ import { ExternalLink } from 'lucide-react';
 import { decideApplication } from '@/actions/application';
 import { Badge, statusTone } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { UserMeta } from '@/components/ui/user-meta';
 import { useToast } from '@/components/ui/toast';
 import type { WorkspaceData } from '@/lib/workspace-queries';
 
@@ -95,10 +96,18 @@ function RoleReviewGroup({ role }: { role: ReviewRole }) {
             className="rounded-lg border border-slate-200 bg-white p-3.5"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <p className="text-sm font-semibold text-slate-900">
-                  {a.user.name}
-                </p>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <p className="text-sm font-semibold text-slate-900">
+                    {a.user.name}
+                  </p>
+                  <UserMeta
+                    name={a.user.name}
+                    department={a.user.department}
+                    year={a.user.year}
+                    linkedinUrl={a.user.linkedinUrl}
+                  />
+                </div>
                 <p className="text-xs text-slate-500">
                   {a.user.college} · Applied{' '}
                   {dateFmt.format(new Date(a.createdAt))}

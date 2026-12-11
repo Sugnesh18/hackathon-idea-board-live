@@ -15,7 +15,6 @@ export type PitchFormInitial = {
   hackathonName: string;
   track: Track;
   problemStatement: string;
-  proposedSolution: string;
   techStack: string[];
   demoUrl: string;
   repoUrl: string;
@@ -39,9 +38,6 @@ export function PitchForm({
   const [track, setTrack] = useState<Track>(initial?.track ?? TRACKS[0]);
   const [problemStatement, setProblemStatement] = useState(
     initial?.problemStatement ?? ''
-  );
-  const [proposedSolution, setProposedSolution] = useState(
-    initial?.proposedSolution ?? ''
   );
   const [tags, setTags] = useState<string[]>(initial?.techStack ?? []);
   const [demoUrl, setDemoUrl] = useState(initial?.demoUrl ?? '');
@@ -73,7 +69,6 @@ export function PitchForm({
       hackathonName,
       track,
       problemStatement,
-      proposedSolution,
       techStack: tags,
       demoUrl,
       repoUrl,
@@ -209,31 +204,6 @@ export function PitchForm({
         {err('problemStatement') && (
           <p id="err-problem" className="mt-1 text-xs text-rose-600">
             {err('problemStatement')}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <div className="flex items-center justify-between">
-          <label htmlFor="pitch-solution" className="block text-sm font-medium text-slate-800">
-            Proposed Solution
-          </label>
-          <span className="text-xs text-slate-500">
-            {proposedSolution.trim().length}/1500
-          </span>
-        </div>
-        <textarea
-          id="pitch-solution"
-          rows={3}
-          value={proposedSolution}
-          onChange={(e) => setProposedSolution(e.target.value)}
-          aria-invalid={!!err('proposedSolution')}
-          aria-describedby={err('proposedSolution') ? 'err-solution' : undefined}
-          className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-        />
-        {err('proposedSolution') && (
-          <p id="err-solution" className="mt-1 text-xs text-rose-600">
-            {err('proposedSolution')}
           </p>
         )}
       </div>

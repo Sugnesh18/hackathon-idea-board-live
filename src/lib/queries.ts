@@ -18,7 +18,16 @@ export const pitchCardSelect = (viewerId?: string) =>
     commentCount: true,
     createdAt: true,
     problemStatement: true,
-    author: { select: { id: true, name: true, college: true } },
+    author: {
+      select: {
+        id: true,
+        name: true,
+        college: true,
+        department: true,
+        year: true,
+        linkedinUrl: true,
+      },
+    },
     roles: {
       select: {
         id: true,
@@ -49,7 +58,14 @@ export type PitchCardData = {
   commentCount: number;
   createdAt: string;
   summary: string;
-  author: { id: string; name: string; college: string };
+  author: {
+    id: string;
+    name: string;
+    college: string;
+    department: string | null;
+    year: string | null;
+    linkedinUrl: string | null;
+  };
   roles: {
     id: string;
     title: string;
@@ -153,7 +169,16 @@ export async function getPitchDetail(id: string, viewerId?: string) {
       commentCount: true,
       createdAt: true,
       authorId: true,
-      author: { select: { id: true, name: true, college: true, githubUrl: true } },
+      author: {
+        select: {
+          id: true,
+          name: true,
+          college: true,
+          department: true,
+          year: true,
+          linkedinUrl: true,
+        },
+      },
       roles: {
         select: {
           id: true,
@@ -183,7 +208,16 @@ export async function getPitchDetail(id: string, viewerId?: string) {
           body: true,
           createdAt: true,
           authorId: true,
-          author: { select: { id: true, name: true, college: true } },
+          author: {
+      select: {
+        id: true,
+        name: true,
+        college: true,
+        department: true,
+        year: true,
+        linkedinUrl: true,
+      },
+    },
           replies: {
             orderBy: { createdAt: 'asc' },
             select: {
@@ -191,7 +225,16 @@ export async function getPitchDetail(id: string, viewerId?: string) {
               body: true,
               createdAt: true,
               authorId: true,
-              author: { select: { id: true, name: true, college: true } },
+              author: {
+      select: {
+        id: true,
+        name: true,
+        college: true,
+        department: true,
+        year: true,
+        linkedinUrl: true,
+      },
+    },
             },
           },
         },

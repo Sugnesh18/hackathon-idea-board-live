@@ -11,7 +11,15 @@ export const getCurrentUser = cache(async () => {
   if (!id) return null;
   return prisma.user.findUnique({
     where: { id },
-    select: { id: true, name: true, email: true, college: true },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      college: true,
+      department: true,
+      year: true,
+      linkedinUrl: true,
+    },
   });
 });
 

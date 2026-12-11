@@ -12,6 +12,9 @@ model User {
   email        String   @unique
   name         String
   college      String
+  department   String?
+  year         String?
+  linkedinUrl  String?
   passwordHash String   @default("")
   bio          String?
   githubUrl    String?
@@ -31,7 +34,7 @@ model Pitch {
   hackathonName    String
   track            String // one of TRACKS in constants.ts
   problemStatement String
-  proposedSolution String
+  proposedSolution String?
   techStack        String   @default("") // comma-wrapped lowercase: ",react,node,"
   demoUrl          String?
   repoUrl          String?

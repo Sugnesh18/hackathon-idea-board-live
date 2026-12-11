@@ -2,6 +2,8 @@ import { z } from 'zod';
 import {
   TRACKS,
   SORT_OPTIONS,
+  DEPARTMENTS,
+  YEARS_OF_STUDY,
   MAX_ROLES_PER_PITCH,
   MAX_SLOTS_PER_ROLE,
   MAX_TAGS,
@@ -35,7 +37,10 @@ export const pitchInputSchema = z.object({
     .trim()
     .min(30, 'Describe the problem in at least 30 characters')
     .max(1500),
-  proposedSolution: z.string().trim().min(30).max(1500),
+  proposedSolution: z
+    .union([z.literal(''), z.string().trim().max(1500)])
+    .optional()
+    .transform((v) => (v ? v : undefined)),
   techStack: z
     .array(z.string().trim().min(1).max(24))
     .min(1, 'Add at least one tag')
@@ -106,6 +111,9 @@ export const registerSchema = z.object({
   name: z.string().trim().min(2, 'Name is too short').max(80),
   email: z.string().trim().email('Enter a valid college email').toLowerCase(),
   college: z.string().trim().min(2, 'College name is too short').max(120),
+  department: z.enum(DEPARTMENTS),
+  year: z.enum(YEARS_OF_STUDY),
+  linkedinUrl: optionalUrl,
   password: z
     .string()
     .min(6, 'Password must be at least 6 characters')

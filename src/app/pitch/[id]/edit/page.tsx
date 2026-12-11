@@ -45,7 +45,6 @@ export default async function EditPitchPage({
             hackathonName: pitch.hackathonName,
             track: validTrack,
             problemStatement: pitch.problemStatement,
-            proposedSolution: pitch.proposedSolution,
             techStack: pitch.tags,
             demoUrl: pitch.demoUrl ?? '',
             repoUrl: pitch.repoUrl ?? '',

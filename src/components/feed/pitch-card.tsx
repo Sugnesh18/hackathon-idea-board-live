@@ -1,6 +1,7 @@
 import { MessageSquare } from 'lucide-react';
 import { Badge, statusTone } from '@/components/ui/badge';
 import { ProgressBar } from '@/components/ui/progress-bar';
+import { UserMeta } from '@/components/ui/user-meta';
 import { VtLink } from '@/components/ui/vt-link';
 import { MotionPitchCard } from '@/components/feed/motion-card';
 import { UpvoteButton } from '@/components/feed/upvote-button';
@@ -100,10 +101,18 @@ export function PitchCard({
           </div>
 
           <div className="relative z-10 mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-200">
-                {pitch.author.name}
-              </p>
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-200">
+                  {pitch.author.name}
+                </p>
+                <UserMeta
+                  name={pitch.author.name}
+                  department={pitch.author.department}
+                  year={pitch.author.year}
+                  linkedinUrl={pitch.author.linkedinUrl}
+                />
+              </div>
               <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                 {pitch.author.college}
               </p>

@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth';
 import { getPitchDetail } from '@/lib/queries';
 import { Badge, statusTone } from '@/components/ui/badge';
+import { UserMeta } from '@/components/ui/user-meta';
 import { UpvoteButton } from '@/components/feed/upvote-button';
 import { OwnerActions } from '@/components/pitch/owner-actions';
 import { RoleList } from '@/components/pitch/role-list';
@@ -53,13 +54,21 @@ export default async function PitchDetailPage({
                 <h1 className="mt-2 text-2xl font-bold text-slate-900 dark:text-slate-50">
                   {pitch.title}
                 </h1>
-                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  {pitch.hackathonName} · Posted by{' '}
-                  <span className="font-medium text-slate-700 dark:text-slate-200">
-                    {pitch.author.name}
-                  </span>{' '}
-                  ({pitch.author.college})
-                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                  <span>
+                    {pitch.hackathonName} · Posted by{' '}
+                    <span className="font-medium text-slate-700 dark:text-slate-200">
+                      {pitch.author.name}
+                    </span>{' '}
+                    ({pitch.author.college})
+                  </span>
+                  <UserMeta
+                    name={pitch.author.name}
+                    department={pitch.author.department}
+                    year={pitch.author.year}
+                    linkedinUrl={pitch.author.linkedinUrl}
+                  />
+                </div>
               </div>
               <UpvoteButton
                 key={`${pitch.id}-${pitch.upvoteCount}-${pitch.viewerHasUpvoted}`}
@@ -79,14 +88,16 @@ export default async function PitchDetailPage({
                   {pitch.problemStatement}
                 </p>
               </div>
-              <div>
-                <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-                  Proposed Solution
-                </h2>
-                <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700">
-                  {pitch.proposedSolution}
-                </p>
-              </div>
+              {pitch.proposedSolution && (
+                <div>
+                  <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+                    Proposed Solution
+                  </h2>
+                  <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                    {pitch.proposedSolution}
+                  </p>
+                </div>
+              )}
               {pitch.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {pitch.tags.map((t) => (

@@ -4,6 +4,12 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { LogOut, UserCheck } from 'lucide-react';
 import { registerUser, signIn, signOut } from '@/actions/auth';
+import {
+  DEPARTMENTS,
+  YEARS_OF_STUDY,
+  type Department,
+  type YearOfStudy,
+} from '@/lib/constants';
 import { registerSchema, signInSchema } from '@/lib/validation';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
@@ -24,6 +30,9 @@ export function AuthControls({
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [college, setCollege] = useState('');
+  const [department, setDepartment] = useState<Department>(DEPARTMENTS[0]);
+  const [year, setYear] = useState<YearOfStudy>(YEARS_OF_STUDY[0]);
+  const [linkedinUrl, setLinkedinUrl] = useState('');
   const [githubUrl, setGithubUrl] = useState('');
   const [error, setError] = useState<string | null>(null);
 
@@ -72,6 +81,9 @@ export function AuthControls({
       name,
       email,
       college,
+      department,
+      year,
+      linkedinUrl,
       password,
       githubUrl,
     });
@@ -81,6 +93,9 @@ export function AuthControls({
         fe.name?.[0] ??
           fe.email?.[0] ??
           fe.college?.[0] ??
+          fe.department?.[0] ??
+          fe.year?.[0] ??
+          fe.linkedinUrl?.[0] ??
           fe.password?.[0] ??
           fe.githubUrl?.[0] ??
           'Check your inputs.'
@@ -213,6 +228,48 @@ export function AuthControls({
                   className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 />
               </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label
+                    htmlFor="auth-department"
+                    className="block text-xs font-medium text-slate-700"
+                  >
+                    Department
+                  </label>
+                  <select
+                    id="auth-department"
+                    value={department}
+                    onChange={(e) => setDepartment(e.target.value as Department)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  >
+                    {DEPARTMENTS.map((d) => (
+                      <option key={d} value={d}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label
+                    htmlFor="auth-year"
+                    className="block text-xs font-medium text-slate-700"
+                  >
+                    Year of Study
+                  </label>
+                  <select
+                    id="auth-year"
+                    value={year}
+                    onChange={(e) => setYear(e.target.value as YearOfStudy)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  >
+                    {YEARS_OF_STUDY.map((y) => (
+                      <option key={y} value={y}>
+                        {y}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </>
           )}
 
@@ -251,21 +308,39 @@ export function AuthControls({
           </div>
 
           {tab === 'register' && (
-            <div>
-              <label
-                htmlFor="auth-github"
-                className="block text-xs font-medium text-slate-700"
-              >
-                GitHub URL (optional)
-              </label>
-              <input
-                id="auth-github"
-                type="url"
-                value={githubUrl}
-                onChange={(e) => setGithubUrl(e.target.value)}
-                placeholder="https://github.com/username"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-              />
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="auth-linkedin"
+                  className="block text-xs font-medium text-slate-700"
+                >
+                  LinkedIn URL (optional)
+                </label>
+                <input
+                  id="auth-linkedin"
+                  type="url"
+                  value={linkedinUrl}
+                  onChange={(e) => setLinkedinUrl(e.target.value)}
+                  placeholder="https://linkedin.com/in/..."
+                  className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="auth-github"
+                  className="block text-xs font-medium text-slate-700"
+                >
+                  GitHub URL (optional)
+                </label>
+                <input
+                  id="auth-github"
+                  type="url"
+                  value={githubUrl}
+                  onChange={(e) => setGithubUrl(e.target.value)}
+                  placeholder="https://github.com/username"
+                  className="mt-1 w-full rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                />
+              </div>
             </div>
           )}
 

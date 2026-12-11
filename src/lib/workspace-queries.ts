@@ -60,7 +60,16 @@ export async function getWorkspaceData(userId: string) {
                 portfolioUrl: true,
                 status: true,
                 createdAt: true,
-                user: { select: { id: true, name: true, college: true } },
+                user: {
+                  select: {
+                    id: true,
+                    name: true,
+                    college: true,
+                    department: true,
+                    year: true,
+                    linkedinUrl: true,
+                  },
+                },
               },
             },
           },
